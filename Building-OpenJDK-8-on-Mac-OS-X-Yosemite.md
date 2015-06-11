@@ -10,12 +10,13 @@ OpenJDK 8 doesn't work with the default llvm-clang compilers supplied with Mac O
 OpenJDK 8 has different versions; you must download `jdk8u-dev` for building on Mac OS X Yosemite.
 * Install mercurial (if not present, already). Check by writing `hg --version` on terminal.
 * Clone jdk8 from its mercurial repository: `hg clone http://hg.openjdk.java.net/jdk8/jdk8u-dev jdk8`.
-* `cd jdk8; bash get_source.sh`. This will take time depending on your internet speed (about 20 minutes on broadband).
+* Get the complete sources: `cd jdk8; bash get_source.sh`. This will take time depending on your internet speed (about 20 minutes on broadband).
 
 ### Build jdk
 Earlier, it was required to switch the default Xcode version (using `sudo xcode-select -s /Path-to-Xcode4.app`). But now the path can be supplied using a flag while configuring. Thus, the final build steps are:
 * `bash configure --with-xcode-path=/Applications/Xcode4/Xcode4.app`
 * `make images`
+If successful, this step would take approximately 30 minutes (I suggest installing `ccache` for faster re-builds). If some error is thrown, try the patches mentioned in the next section.
 
 ### Additional steps
 Based on my experience, different people may need to do one or more of the things below for a successful build. Please check whether the build works by doing things one-by-one, in the given order.
