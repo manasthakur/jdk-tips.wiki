@@ -1,10 +1,10 @@
 By default, hibernate option is disabled in ubuntu 12.04 onwards.
 
-To check if it may work on your system, open terminal and type:
+To check if it may work on your system, open terminal and type (NOTE: this will shut-down your system):
 ```
     sudo pm-hibernate
 ```
-If upon system restart, if you find that the state was saved, the change can be made permanent as follows:
+Upon system restart, if you find that the state was saved, the change can be made permanent as follows:
 * Type
 ```
     sudo vi /var/lib/polkit-1/localauthority/10-vendor.d/com.ubuntu.desktop.pkla
