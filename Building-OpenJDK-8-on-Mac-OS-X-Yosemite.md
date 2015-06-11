@@ -16,6 +16,7 @@ OpenJDK 8 has different versions; you must download `jdk8u-dev` for building on 
 Earlier, it was required to switch the default Xcode version (using `sudo xcode-select -s /Path-to-Xcode4.app`). But now the path can be supplied using a flag while configuring. Thus, the final build steps are:
 * `bash configure --with-xcode-path=/Applications/Xcode4/Xcode4.app`
 * `make images`
+
 If successful, this step would take approximately 30 minutes (I suggest installing `ccache` for faster re-builds). If some error is thrown, try the patches mentioned in the next section.
 
 ### Additional steps
