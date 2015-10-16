@@ -9,7 +9,7 @@ OpenJDK 8 doesn't work with the default llvm-clang compilers supplied with Mac O
 ### Download the proper version of jdk8
 OpenJDK 8 has different versions; you must download `jdk8u-dev` for building on Mac OS X Yosemite.
 * Install mercurial (if not present, already). Check by writing `hg --version` on terminal.
-* Clone jdk8 from its mercurial repository: `hg clone http://hg.openjdk.java.net/jdk8/jdk8u-dev jdk8`.
+* Clone jdk8 from its mercurial repository: `hg clone http://hg.openjdk.java.net/jdk8u/jdk8u-dev/ jdk8`.
 * Get the complete sources: `cd jdk8; bash get_source.sh`. This will take time depending on your internet speed (about 20 minutes on broadband).
 
 ### Build jdk
