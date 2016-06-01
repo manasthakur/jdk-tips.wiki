@@ -45,7 +45,8 @@ endif
 SA_LFLAGS += $(LDFLAGS_HASH_STYLE)
 ```
 
-* If you get 'couldn't understand kern.osversion' errors in config.log, or The tested number of bits in the target (0) differs from the number of bits expected to be found in the target (64):
+* If you get 'couldn't understand kern.osversion' or 
+The tested number of bits in the target (0) differs from the number of bits expected to be found in the target (64) errors in config.log:
 export MACOSX_DEPLOYMENT_TARGET=10.8
 
 ### Run your new binaries
