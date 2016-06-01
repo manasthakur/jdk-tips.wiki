@@ -45,6 +45,9 @@ endif
 SA_LFLAGS += $(LDFLAGS_HASH_STYLE)
 ```
 
+* If you get 'couldn't understand kern.osversion' errors in config.log, or The tested number of bits in the target (0) differs from the number of bits expected to be found in the target (64):
+export MACOSX_DEPLOYMENT_TARGET=10.8
+
 ### Run your new binaries
 The newly-built binaries (javac, java, etc.) are found at:
 ```
@@ -57,3 +60,4 @@ Hurray!!!
 * <http://mail.openjdk.java.net/pipermail/build-dev/2015-June/015191.html>
 * <http://hg.openjdk.java.net/jdk8u/hs-dev/hotspot/rev/10c237e58446>
 * <http://mail.openjdk.java.net/mailman/listinfo/build-dev>
+* <http://mail.openjdk.java.net/pipermail/build-dev/2015-October/015720.html>
