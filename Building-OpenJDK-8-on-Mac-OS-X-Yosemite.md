@@ -19,6 +19,10 @@ Earlier, it was required to switch the default Xcode version (using `sudo xcode-
 
 If successful, this step would take approximately 30 minutes (I suggest installing `ccache` for faster re-builds). If some error is thrown, try the patches mentioned in the next section.
 
+* If you get 'couldn't understand kern.osversion' or 
+The tested number of bits in the target (0) differs from the number of bits expected to be found in the target (64) errors in config.log:
+export MACOSX_DEPLOYMENT_TARGET=10.8
+
 ### Additional steps
 Based on my experience, different people may need to do one or more of the things below for a successful build. Please check whether the build works by doing things one-by-one, in the given order.
 * Apply the following patch to `jdk8/hotspot/make/bsd/makefiles/saproc.make`:
@@ -44,10 +48,6 @@ SA_LFLAGS = $(MAPFLAG:FILENAME=$(SAMAPFILE))
 endif
 SA_LFLAGS += $(LDFLAGS_HASH_STYLE)
 ```
-
-* If you get 'couldn't understand kern.osversion' or 
-The tested number of bits in the target (0) differs from the number of bits expected to be found in the target (64) errors in config.log:
-export MACOSX_DEPLOYMENT_TARGET=10.8
 
 ### Run your new binaries
 The newly-built binaries (javac, java, etc.) are found at:
