@@ -19,7 +19,7 @@ Earlier, it was required to switch the default Xcode version (using `sudo xcode-
 
 If successful, this step would take approximately 30 minutes (I suggest installing `ccache` for faster re-builds). If some error is thrown, try the patches mentioned in the next section.
 
-* If you get 'couldn't understand kern.osversion' or 
+* For El Capitan, If you get 'couldn't understand kern.osversion' or 
 The tested number of bits in the target (0) differs from the number of bits expected to be found in the target (64) errors in config.log:
 export MACOSX_DEPLOYMENT_TARGET=10.8
 
