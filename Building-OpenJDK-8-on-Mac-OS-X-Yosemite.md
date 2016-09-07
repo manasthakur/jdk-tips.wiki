@@ -12,6 +12,15 @@ OpenJDK 8 has different versions; you must download `jdk8u-dev` for building on 
 * Clone jdk8 from its mercurial repository: `hg clone http://hg.openjdk.java.net/jdk8u/jdk8u-dev/ jdk8`.
 * Get the complete sources: `cd jdk8; bash get_source.sh`. This will take time depending on your internet speed (about 20 minutes on broadband).
 
+### Setup freetype
+If './configure' fails with the error 'unable to find freetype', then you have to install it. It's easy to build and install freetype in Mac OS. 
+* Download https://sourceforge.net/projects/freetype/files/freetype2/2.6.2/freetype-2.6.2.tar.gz/download this archive
+* Extract it
+* cd into the folder and run
+* ./configure
+* make
+* sudo make install
+
 ### Build jdk
 Earlier, it was required to switch the default Xcode version (using `sudo xcode-select -s /Path-to-Xcode4.app`). But now the path can be supplied using a flag while configuring. Thus, the final build steps are:
 * `bash configure --with-xcode-path=/Applications/Xcode4/Xcode4.app`
