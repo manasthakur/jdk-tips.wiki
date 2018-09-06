@@ -7,32 +7,44 @@ OpenJDK 8 doesn't work with the default llvm-clang compilers supplied with Mac O
 * Create a directory called `Xcode4` inside `/Applications/`, and put `Xcode.app` inside it. This ensures that you could still use the default Xcode6x for other purposes.
 
 ### Download the proper version of jdk8
-OpenJDK 8 has different versions; you must download `jdk8u-dev` for building on Mac OS X Yosemite.
+OpenJDK 8 has different versions; you must download `jdk8u` to get the most up-to-date code, which includes buildfixes for Mac OSX.
+
 * Install mercurial (if not present, already). Check by writing `hg --version` on terminal.
-* Clone jdk8 from its mercurial repository: `hg clone http://hg.openjdk.java.net/jdk8u/jdk8u-dev/ jdk8`.
+* Clone jdk8 from its mercurial repository: `hg clone http://hg.openjdk.java.net/jdk8u/jdk8u jdk8`.
 * Get the complete sources: `cd jdk8; bash get_source.sh`. This will take time depending on your internet speed (about 20 minutes on broadband).
 
 ### Setup freetype
 If './configure' fails with the error 'unable to find freetype', then you have to install it. It's easy to build and install freetype in Mac OS. 
-* Download https://sourceforge.net/projects/freetype/files/freetype2/2.6.2/freetype-2.6.2.tar.gz/download this archive
+* Download [FreeType 2.6.5 sources](https://sourceforge.net/projects/freetype/files/freetype2/2.6.5/freetype-2.6.5.tar.gz/download)
 * Extract it
 * cd into the folder and run
 * ./configure
 * make
 * sudo make install
 
+### Set up environment variables
+OpenJDK's configure script will require setting `JAVA_HOME`, `MACOSX_DEPLOYMENT_TARGET`, and `SDKPATH` variables:
+```bash
+# prevent "couldn't understand kern.osversion" and "The tested number of bits in the target (0) differs
+# from the number of bits expected to be found in the target (64)" errors
+export MACOSX_DEPLOYMENT_TARGET=10.8
+# If you've put your Xcode4 in a different location, update this accordingly.
+export SDKPATH=/Applications/Xcode4/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX10.8.sdk
+# Must be set such that $JAVA_HOME/javac -version reports 1.7.0
+export JAVA_HOME=<path_to_jdk7>
+```
+
 ### Build jdk
 Earlier, it was required to switch the default Xcode version (using `sudo xcode-select -s /Path-to-Xcode4.app`). But now the path can be supplied using a flag while configuring. Thus, the final build steps are:
-* `bash configure --with-xcode-path=/Applications/Xcode4/Xcode4.app`
+* `bash configure --with-xcode-path=/Applications/Xcode4/Xcode.app`
 * `make images`
 
 If successful, this step would take approximately 30 minutes (I suggest installing `ccache` for faster re-builds). If some error is thrown, try the patches mentioned in the next section.
 
-* Note: For El Capitan, If you get 'couldn't understand kern.osversion' or 
-The tested number of bits in the target (0) differs from the number of bits expected to be found in the target (64) errors in config.log:
-export MACOSX_DEPLOYMENT_TARGET=10.8
+### Additional steps [deprecated]
+The information below is old, and with the environment variables set properly they should be unnecessary. Most
+likely they were build system bugs that have since been fixed. They are left for archival purposes, just in case.
 
-### Additional steps
 Based on my experience, different people may need to do one or more of the things below for a successful build. Please check whether the build works by doing things one-by-one, in the given order.
 * Apply the following patch to `jdk8/hotspot/make/bsd/makefiles/saproc.make`:
 ```
